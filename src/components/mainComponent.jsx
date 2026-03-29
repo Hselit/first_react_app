@@ -1,24 +1,22 @@
 import React,{Component} from "react";
 import Counter from "./counterComponent";
 
-class Main extends Component{
-    state = {
-        counter:[
-            {id:1,value:4},
-            {id:2,value:0},
-            {id:3,value:0}
-        ]
-    }
-
+class MainComponent extends Component{
     render(){
         return (
             <div>
-                {this.state.counter.map(c => (
-                    <Counter key={c.id} value={c.value}/>
+                {this.props.counter.map(c => (
+                    <Counter 
+                        key={c.id} 
+                        value={c.value}
+                        onReset={this.props.onReset}
+                        onIncrement={this.props.onIncrement}
+                        counter={c}
+                    />
                 ))}
             </div>
         )
     }
 }
 
-export default Main;
+export default MainComponent;

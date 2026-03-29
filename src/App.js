@@ -1,25 +1,48 @@
-import logo from './logo.svg';
 import './App.css';
+import React, { Component } from 'react';
+import NavBarComponent from './components/navBarComponent';
+import MainComponent from './components/mainComponent';
 
-function App() {
+
+class App extends Component {
+  state = {
+    counter: [
+      { id: 1, value: 4 },
+      { id: 2, value: 0 },
+      { id: 3, value: 0 }
+    ]
+  }
+
+
+  resetCount = (counter) => {
+    const counters = [...this.state.counter];
+    const index = counters.indexOf(counter);
+    counters[index].value = 0;
+    this.setState({ counter: counters })
+  }
+
+  incrementCount = (counter) => {
+    const counters = [...this.state.counter];
+    const index = counters.indexOf(counter);
+    counters[index].value++;
+    this.setState({ counter: counters })
+  }
+
+  render() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <React.Fragment>
+      <NavBarComponent counter={this.state.counter} />
+      <main className='container'>
+        <MainComponent
+          counter={this.state.counter}
+          onReset={this.resetCount}
+          onIncrement={this.incrementCount}
+        />
+      </main>
+    </React.Fragment>
   );
+}
+
 }
 
 export default App;
