@@ -68,3 +68,50 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+React Hooks:
+
+    UseState:
+        Allows the functional component to update the state.
+        when called return array with two value [current state value and a function to update the state value(function often named as setSomething())].
+        const [count,setCount] = useState();
+
+    UseEffect:
+        Accepts two arguments, first callback function and array.
+        Run Initially after reload and run once if array is empty else run for every update if the variable is passed in the array  
+        Memory cleaning is done with the help of return inside the callback function and set to null or default value.
+
+    useRef:
+        Return current value as a object and persists the value accross the re-renders.
+        Primarly used to manipulate the DOM elements.
+
+    useMemo:
+        Used for Performance Optimization.Syntax similar to useEffect(callback,array).
+        It cache the value and reuse the value as long as it in unchanged.
+        const number = useMemo(()=>{return functionname(num)},[num]) -> here it returns a value from the function.
+        need to call with name.
+
+    useCallback:
+        Same as useMemo but it return the function, in that function we can also pass the arguments.
+        here need to call as a function call (getItems())
+
+    useContext:
+        Used to avoid Props trailing(Passing the value to multiple child component through props).
+        steps to implement:
+            create a context with the method 'createContext()'.
+            encapsulate the base component with createdContext variable name .Provider with value you to use in child component
+            In where you need the use the value get from the useContext().
+
+    useReducer:
+        Alternate to useState, used to manage complex state logics with the help of reducer function.
+        useReducer(reducer, initialState) accepts two argument reducer function and initial state values.
+        Returns state and dispatch method. When we call the dispatch method it call the reducer function and execute the logic inside it.
+        Reducer function that takes the current state and an action, returning the new state based on the action type. 
+
+    useLayoutEffect:
+        Same as useEffect but it run while rendering the content whereas useEffect runs after rendering.
+        It runs syncronously.
+
+    
+
+

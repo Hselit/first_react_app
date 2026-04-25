@@ -7,7 +7,6 @@ const NavBarComponent = (props) => {
             <span className="badge badge-pill badge-secondary">{props.counter.filter(c => c.value > 0).length}</span>
         </nav>
     )
-
 }
 
 export default NavBarComponent;
